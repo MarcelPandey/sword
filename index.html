@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Marcel Maximillian</title>
+    <style>
+        /* --- VARIABEL & RESET --- */
+        :root {
+            --primary: #C9B59C;
+            --base: #EFE9E3;
+            --secondary: #000000;
+            --accent: #A18D6D;
+            --white: #ffffff;
+            --shadow: rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--base);
+            color: var(--secondary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- NAVIGASI (STICKY) --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 2000;
+            padding: 20px 10%;
+            transition: 0.4s all ease;
+            background: transparent;
+        }
+
+        nav.scrolled {
+            background: var(--primary);
+            padding: 12px 10%;
+            box-shadow: 0 2px 15px var(--shadow);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        .nav-links a {
+            margin-left: 25px;
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--white);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 70vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            background: var(--primary); 
+            text-align: center;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(201,181,156,0.8) 0%, rgba(239,233,227,0.4) 100%);
+        }
+
+        .hero-text {
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            padding: 12px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--secondary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        /* --- LAYOUT & SPACING --- */
+        .container {
+            padding: 80px 10%;
+        }
+
+        .section-spacing {
+            margin: 40px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+        }
+
+        /* --- PROFILE --- */
+        .profile-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .profile-img {
+            flex: 0 0 320px;
+        }
+
+        .img-profile {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px var(--shadow);
+            border: 3px solid var(--accent);
+        }
+
+        /* --- PORTFOLIO --- */
+        .dark-bg {
+            background-color: #E5DDD3;
+        }
+
+        .portfolio-grid {
+            display: flex;
+            gap: 30px;
+        }
+
+        .card {
+            flex: 1;
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px var(--shadow);
+            transition: all 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        /* --- SERVICES (BACKGROUND UPDATED) --- */
+        .services-grid {
+            display: flex;
+            gap: 30px;
+        }
+
+        .service-box {
+            flex: 1;
+            text-align: center;
+            padding: 50px 30px;
+            border-radius: 15px;
+            transition: all 0.4s ease;
+            /* Latar belakang menggunakan warna Secondary (Hitam) */
+            background-color: var(--secondary);
+            color: var(--primary); /* Teks menggunakan warna Primary */
+            border: 2px solid var(--accent);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .service-box h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--white);
+        }
+
+        .service-box p {
+            color: var(--base);
+            font-size: 1.1rem;
+        }
+
+        .service-box:hover {
+            transform: scale(1.03);
+            background-color: #1a1a1a; /* Sedikit lebih terang saat hover */
+            border-color: var(--primary);
+        }
+
+        /* --- FADE-IN ANIMATION --- */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: 1s ease-out;
+        }
+
+        .fade-in.appear {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--secondary);
+            color: var(--base);
+            text-align: center;
+            padding: 60px 0;
+        }
+
+        .accent-text, footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* --- SCROLL TOP BUTTON --- */
+        #scrollTop {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: none;
+            background: var(--accent);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 1000;
+            font-size: 20px;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .profile-wrapper, .portfolio-grid, .services-grid {
+                flex-direction: column;
+            }
+            .profile-img {
+                flex: 0 0 auto;
+                width: 250px;
+                margin: 0 auto 30px;
+            }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">MARCEL.</div>
+            <div class="nav-links">
+                <a href="#menu">Home</a>
+                <a href="#profile">Profile</a>
+                <a href="#portfolio">Portfolio</a>
+                <a href="#services">Services</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <header id="menu" class="hero fade-in">
+        <div class="hero-overlay"></div>
+        <div class="hero-text">
+            <h1>Welcome To My Page</h1>
+            <a href="#portfolio" class="btn btn-primary">Lihat Portfolio</a>
+        </div>
+    </header>
+
+    <section id="profile" class="container section-spacing fade-in">
+        <div class="profile-wrapper">
+            <div class="profile-img">
+                <img src="Foto Profil.jpeg" alt="Marcel Maximillian" class="img-profile">
+            </div>
+            <div class="profile-content">
+                <h2 style="margin-bottom: 15px;">Marcel Maximillian Pandey</h2>
+                <p>Halo! Saya adalah seorang mahasiswa Teknik Informatika di Universitas Ma Chung. Saya memiliki hobi Bermain Game, Membaca, dan Jogging. Saya menjadikan hobi bermain game sebagai peluang untuk mendapatkan penghasilan tambahan dengan membuka jasa joki. Khususnya Game FPS(First-Person-Shooter)
+.</p>
+                <br>
+                <a href="#" class="btn btn-primary">Download CV</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="container dark-bg section-spacing fade-in">
+        <h2 class="section-title">My Portfolio</h2>
+        <div class="portfolio-grid">
+            <div class="card">
+                <img src="foto portofolio 1.jpeg" alt="Leo Club" class="card-img">
+                <div class="card-body">
+                    <p>Panitia District Meeting Leo Club yang mendatangkan anggota dari berbagai daerah.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="foto portofolio 2.jpeg" alt="Game Project" class="card-img">
+                <div class="card-body">
+                    <p>Menyelesaikan beberapa jokian secara professional di game Delta Force.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="container section-spacing fade-in">
+        <h2 class="section-title">Services</h2>
+        <div class="services-grid">
+            <div class="service-box">
+                <h3>Joki Akun</h3>
+                <p>Menyediakan Jasa Untuk boosting Rank Akun anda secara professional dan aman.
+</p>
+            </div>
+            <div class="service-box">
+                <h3>Joki Value</h3>
+                <p>menyediakan jasa untuk menaikkan value akun game anda dengan harga yang murah dan aman</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="fade-in">
+        <div class="container">
+            <h2>Contact Me</h2>
+            <div style="margin: 25px 0;">
+                <p>Email: <span class="accent-text">marcelpandey15@gmail.com</span></p>
+                <p>Phone: <span class="accent-text">+62 813 5033 7383</span></p>
+            </div>
+            <div style="margin-top: 30px;">
+                <a href="https://machung.ac.id/" target="_blank">Universitas Ma Chung</a> | 
+                <a href="https://lockey-irawan.github.io/" target="_blank">Project Manager</a>
+            </div>
+        </div>
+    </footer>
+
+    <button id="scrollTop">↑</button>
+
+    <script>
+        const navbar = document.getElementById('navbar');
+        const scrollTopBtn = document.getElementById('scrollTop');
+
+        window.onscroll = function() {
+            if (document.body.scrollTop > 80 || document.documentElement.scrollTop > 80) {
+                navbar.classList.add('scrolled');
+                scrollTopBtn.style.display = "block";
+            } else {
+                navbar.classList.remove('scrolled');
+                scrollTopBtn.style.display = "none";
+            }
+        };
+
+        scrollTopBtn.onclick = function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        const observerOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('appear');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
